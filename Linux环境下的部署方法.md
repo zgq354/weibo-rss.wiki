@@ -2,7 +2,7 @@
 本项目基于 Node.js 环境编写，所以只需要 Node.js 环境就可以运行
 
 # 通过 docker 快速部署
-本项目支持 Docker，可以通过 Docker 构建镜像并部署
+项目配置了 Dockerfile，可以通过 Docker 快速构建镜像并部署
 ```
 git clone https://github.com/zgq354/weibo-rss.git
 cd weibo-rss
@@ -21,7 +21,7 @@ curl -sL https://deb.nodesource.com/setup | sudo bash -
 sudo apt-get install nodejs
 ```
 
-顺利安装好以后，终端运行 `node -v` 应该可以看到当前的 Node.js 版本。
+Node.js 顺利安装好以后，终端运行 `node -v` 可以看到当前的 Node.js 版本。
 
 ## 程序的部署
 定位到你需要部署程序的目录，用 Git 克隆本项目源代码
@@ -29,7 +29,7 @@ sudo apt-get install nodejs
 git clone https://github.com/zgq354/weibo-rss.git
 ```
 
-切换到该目录
+切换到程序目录
 ```
 cd weibo-rss
 ```
@@ -49,7 +49,7 @@ PM2的安装
 npm install pm2 -g
 ```
 
-使用 PM2 启动应用
+使用 PM2 启动程序
 ```
 pm2 start bin/www
 ```
@@ -57,4 +57,4 @@ pm2 start bin/www
 通过 `pm2 list` 可以查看应用的运行状态，可以通过 `pm2 stop` `pm2 restart` 停止或重启程序  
 关于 pm2 的使用，可以参考 [这篇文档](http://expressjs.com/zh-cn/advanced/pm.html)
 
-默认程序会监听服务器的 3000 端口，你也可以通过 nginx 的 proxy_pass 转发请求，具体可以搜索相关教程
+默认程序会监听服务器的 3000 端口，你也可以通过 Nginx 的 proxy_pass 指令配置请求转发，具体可以搜索相关教程
