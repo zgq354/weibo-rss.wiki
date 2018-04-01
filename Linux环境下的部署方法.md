@@ -57,4 +57,21 @@ pm2 start bin/www
 通过 `pm2 list` 可以查看应用的运行状态，可以通过 `pm2 stop` `pm2 restart` 停止或重启程序  
 关于 pm2 的使用，可以参考 [这篇文档](http://expressjs.com/zh-cn/advanced/pm.html)
 
-默认程序会监听服务器的 3000 端口，你也可以通过 Nginx 的 proxy_pass 指令配置请求转发，具体可以搜索相关教程
+默认程序会监听服务器的 3000 端口，你也可以通过 Nginx 的 proxy_pass 指令配置请求转发，具体可以搜索相关教程，这里不再赘述
+
+## 更新已有代码至最新版本
+拉取最新代码
+```
+cd weibo-rss
+git pull
+```
+找到应用的ID
+```
+pm2 list
+```
+假设这里看到的运行实例ID是0，请以实际为准
+重启应用
+```
+pm2 restart 0
+```
+
