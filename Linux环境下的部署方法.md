@@ -39,9 +39,9 @@ docker run -p 3000:3000 -d --name weibo-rss --restart=always [新CONTAINER ID]
 
 
 # 使用 Docker Compose 真·一键部署启动
-上方手动构建 Docker 镜像的方式还需要手动指定 container ID，稍显麻烦，实际上通过 Docker Compose 这个容器编排工具，我们可以把构建镜像，启动 Docker 镜像的过程完全交给计算机，更快更准确地完成部署任务，项目也配置了一个默认的 `docker-compose.yml` 方便使用。
+上方手动构建 Docker 镜像的方式还需要手动指定 container ID，稍显麻烦。实际上通过 Docker Compose 这个容器编排工具，我们可以把构建镜像，启动 Docker 镜像的过程完全交给计算机，更快更准确地完成部署任务，项目也配置了一个默认的 `docker-compose.yml` 方便使用。
 
-安装 Docker CE（参考 [Install Docker | Docker Documentation]：(https://docs.docker.com/v17.09/engine/installation/)）：
+安装 Docker CE（参考 [Install Docker | Docker Documentation](https://docs.docker.com/v17.09/engine/installation/)）：
 ```
 curl https://get.docker.io/ | sh
 ```
