@@ -7,6 +7,8 @@
 git clone https://github.com/zgq354/weibo-rss.git
 cd weibo-rss
 docker build .
+docker images
+（找到构建好的镜像的ID，后面的命令中的[CONTAINER ID]实际操作中需要替换为实际的镜像的ID）
 docker run -p 3000:3000 -d --name weibo-rss --restart=always [CONTAINER ID]
 ```
 
