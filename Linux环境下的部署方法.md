@@ -2,7 +2,12 @@
 本程序基于 Node.js 环境编写，所以只要服务器有 Node.js 环境就可以运行本程序；  
 通过 Docker 容器方式可以更方便的完成部署工作。
 
-# 通过 Docker 快速部署
+这里介绍 3 种部署方式  
+1. 手动构建 Docker 镜像部署
+2. 通过 Docker Compose 一键构建并启动
+3. 不依赖 Docker 直接安装 Node.js 环境部署
+
+# 手动构建 Docker 镜像部署
 项目配置了 Dockerfile，我们可以通过 Docker 快速构建镜像并部署。
 ```
 git clone https://github.com/zgq354/weibo-rss.git
@@ -38,7 +43,7 @@ docker run -p 3000:3000 -d --name weibo-rss --restart=always [新CONTAINER ID]
 ```
 
 
-# 使用 Docker Compose 真·一键部署启动
+# 使用 Docker Compose 一键部署
 上方手动构建 Docker 镜像的方式还需要手动指定 container ID，稍显麻烦。实际上通过 Docker Compose 这个容器编排工具，我们可以把构建镜像，启动 Docker 镜像的过程完全交给计算机，更快更准确地完成部署任务，项目也配置了一个默认的 `docker-compose.yml` 方便使用。
 
 安装 Docker CE（参考 [Install Docker | Docker Documentation](https://docs.docker.com/v17.09/engine/installation/)）：
