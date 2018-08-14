@@ -2,13 +2,20 @@
 本程序基于 Node.js 环境编写，所以只要服务器有 Node.js 环境就可以运行本程序；  
 通过 Docker 容器方式可以更方便的完成部署工作。
 
-这里介绍 3 种部署方式  
+这里介绍 3 种部署方式，任选其一即可  
 1. 手动构建 Docker 镜像部署
 2. 通过 Docker Compose 一键构建并启动
 3. 不依赖 Docker 直接安装 Node.js 环境部署
 
 # 手动构建 Docker 镜像部署
 项目配置了 Dockerfile，我们可以通过 Docker 快速构建镜像并部署。
+
+安装 Docker CE（参考 [Install Docker | Docker Documentation](https://docs.docker.com/v17.09/engine/installation/)）：
+```
+curl https://get.docker.io/ | sh
+```
+
+克隆代码，构建镜像：  
 ```
 git clone https://github.com/zgq354/weibo-rss.git
 cd weibo-rss
@@ -16,7 +23,7 @@ docker build .
 ```
 
 然后运行 `docker images` 命令，找到刚刚构建好的镜像的ID。  
-后面的命令中的[CONTAINER ID]实际操作中需要替换为实际的镜像的ID。
+后面的命令中的 `[CONTAINER ID]` 在实际操作中需要替换为实际的镜像的ID。
 
 ```
 docker run -p 3000:3000 -d --name weibo-rss --restart=always [CONTAINER ID]
@@ -92,7 +99,7 @@ git pull 为拉取最新代码，`docker-compose` 命令的 `--build` 参数代�
 假设你使用的是Ubuntu，可以通过这个方式安装：
   
 ```
-curl -sL https://deb.nodesource.com/setup | sudo bash -
+curl -sL https://deb.nodesource.com/setup_8.x | sudo bash -
 sudo apt-get install nodejs
 ```
 
@@ -117,14 +124,14 @@ npm install
 至此，需要的文件已经准备好了。
 
 ## 程序的启动
-在程序的实际部署中，需要使用进程管理器来保证程序的稳定运行，这里使用的是 PM2。
+在程序的实际部署中，需要使用进程管理器来保障程序的稳定运行，这里使用的是 PM2。
 
 PM2的安装：
 ```
 npm install pm2 -g
 ```
 
-使用 PM2 启动程序：
+使用 PM2 启动程序（需要先切到 weibo-rss 目录）：
 ```
 pm2 start bin/www
 ```
@@ -148,12 +155,12 @@ server {
 更具体的内容可以搜索相关教程和文档，这里不再赘述。
 
 ## 更新已有代码至最新版本
-拉取最新代码：
+进入 weibo-rss 目录，用 Git 拉取最新代码：
 ```
 cd weibo-rss
 git pull
 ```
-找到应用的ID：
+在 PM2 找到应用实例的ID：
 ```
 pm2 list
 ```
@@ -162,4 +169,3 @@ pm2 list
 ```
 pm2 restart 0
 ```
-
